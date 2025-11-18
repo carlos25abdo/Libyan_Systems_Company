@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة النظم الليبية للاتصالات وتقنية المعلومات</title>
+
+  <!-- خط احترافي (تجوال) -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a56be;
+      --primary-dark: #123d86;
+      --accent: #00c2ff;
+      --bg: #050816;
+      --bg-light: #0c1020;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card-bg: #0f172a;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1150px, 100%);
+      margin: 0 auto;
+      padding: 0 1.2rem;
+    }
+
+    /* ===== الشريط العلوي ===== */
+    .top-bar {
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      backdrop-filter: blur(16px);
+      font-size: 0.9rem;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      color: var(--muted);
+    }
+
+    .top-bar-left,
+    .top-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    .top-pill span.icon {
+      font-size: 0.9rem;
+    }
+
+    /* ===== الهيدر / النافبار ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9), transparent);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0 0.9rem;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 30%;
+      background: radial-gradient(circle at 20% 0, #38bdf8, #1d4ed8 55%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 0, rgba(56, 189, 248, 0.3), transparent 60%),
+        radial-gradient(circle at 0 100%, rgba(59, 130, 246, 0.35), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    .logo-mark span {
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #e5f2ff;
+      letter-spacing: 1px;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.2rem;
+      color: #e5e7eb;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to left, var(--accent), var(--primary));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ecfeff;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.75);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    /* زر القائمة للموبايل (مخفي افتراضياً في الشاشات الكبيرة) */
+    .nav-toggle {
+      display: none;
+      border: none;
+      outline: none;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.35rem 0.6rem;
+      cursor: pointer;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 2px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      right: 0;
+      transition: transform var(--transition), opacity var(--transition), top var(--transition), bottom var(--transition);
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      bottom: -5px;
+    }
+
+    .nav-toggle.active span {
+      background: transparent;
+    }
+
+    .nav-toggle.active span::before {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .nav-toggle.active span::after {
+      bottom: 0;
+      transform: rotate(45deg);
+    }
+
+    /* قائمة الموبايل مخفية في كل الشاشات افتراضياً */
+    .nav-menu-mobile {
+      display: none;
+    }
+
+    /* ===== البطل (Hero) ===== */
+    .hero {
+      padding: 2.8rem 0 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.15), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.12), transparent 60%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3fr 2.3fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.22);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 2.8vw + 1rem, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(to left, #38bdf8, #6366f1, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 31rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-note span {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 1.4rem 1.4rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at 0 100%, rgba(37, 99, 235, 0.2), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .hero-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-card-chip {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-item {
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(30, 64, 175, 0.8);
+      font-size: 0.8rem;
+    }
+
+    .hero-card-item span.label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-card-item span.value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-card-footer strong {
+      color: #e5e7eb;
+    }
+
+    /* ===== الأقسام العامة ===== */
+    section {
+      padding: 2.7rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.1rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ===== عن الشركة ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .about-text p + p {
+      margin-top: 0.7rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-pill {
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .about-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 1.4rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-card-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 1px dashed rgba(55, 65, 81, 0.7);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .about-card-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .about-card-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #e5e7eb;
+    }
+
+    .about-card-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .about-card-value {
+      font-weight: 500;
+      color: #f9fafb;
+    }
+
+    /* ===== الخدمات ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 1.1rem 1rem;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.8);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.95);
+      border-color: rgba(59, 130, 246, 0.9);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.96));
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 1rem;
+      background: radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.35), rgba(37, 99, 235, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-tagline {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    /* ===== لماذا نحن؟ ===== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.3fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .why-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .why-item {
+      padding: 0.8rem 0.8rem;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.88rem;
+    }
+
+    .why-item-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .why-item-text {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .why-highlight {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, rgba(37, 99, 235, 0.3), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(59, 130, 246, 0.8);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .why-highlight strong {
+      color: #e0f2fe;
+    }
+
+    /* ===== تواصل معنا ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 1.7rem;
+      align-items: flex-start;
+    }
+
+    .contact-card,
+    .contact-form-card {
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: var(--shadow-soft);
+      padding: 1.4rem 1.3rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-info-item + .contact-info-item {
+      margin-top: 0.85rem;
+    }
+
+    .contact-info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 0.7rem;
+      background: radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.4), rgba(37, 99, 235, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+    }
+
+    .contact-phones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .contact-form-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-form-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #e5e7eb;
+    }
+
+    input,
+    textarea {
+      border-radius: 0.8rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.5rem 0.7rem;
+      outline: none;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.98);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ===== الفوتر ===== */
+    footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, #020617, #020617);
+      padding: 1.2rem 0 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== ريسبونسيف ===== */
+    @media (max-width: 992px) {
+      .hero-inner {
+        grid-template-columns: 1.1fr;
+      }
+
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .about-grid,
+      .why-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        padding: 0.6rem 0 0.7rem;
+      }
+
+      /* إخفاء روابط الديسكتوب في الموبايل */
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      /* إظهار زر القائمة في الموبايل */
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      /* تنسيق قائمة الموبايل (تظل مخفية حتى تضاف لها .show) */
+      .nav-menu-mobile {
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.8rem 0 0.9rem;
+      }
+
+      .nav-menu-mobile.show {
+        display: flex;
+      }
+
+      .nav-menu-mobile a {
+        padding: 0.4rem 0;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+        font-size: 0.95rem;
+        color: #e5e7eb;
+      }
+
+      .nav-menu-mobile a:last-child {
+        border-bottom: none;
+      }
+
+      .nav-menu-mobile .mobile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.5rem;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .section-header {
+        text-align: right;
+      }
+
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .why-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .about-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط علوي -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <div class="top-pill">
+          <span class="icon">📍</span>
+          <span>مصراتة – شارع طرابلس</span>
+        </div>
+        <div class="top-pill">
+          <span class="icon">⏱️</span>
+          <span>خدمة خلال 24 ساعة داخل مدينة مصراتة</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="top-pill">
+          <span class="icon">📞</span>
+          <span>0913809000 / 0913384341</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر / النافبار -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">
+            <span>LN</span>
+          </div>
+          <div>
+            <div class="logo-text-main">شركة النظم الليبية</div>
+            <div class="logo-text-sub">للاتصالات وتقنية المعلومات</div>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#hero">الرئيسية</a>
+          <a href="#about">عن الشركة</a>
+          <a href="#services">خدماتنا</a>
+          <a href="#why">لماذا نحن؟</a>
+          <a href="#contact">تواصل معنا</a>
+        </div>
+
+        <div class="nav-cta">
+          <button class="btn btn-ghost" onclick="scrollToSection('contact')">
+            <span class="icon">📞</span>
+            اتصل الآن
+          </button>
+          <button class="btn btn-primary" onclick="scrollToSection('services')">
+            <span class="icon">⚡</span>
+            اطلب خدمة إنترنت
+          </button>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+          <span></span>
+        </button>
+      </nav>
+
+      <!-- قائمة الموبايل -->
+      <div class="nav-menu-mobile" id="navMenuMobile">
+        <a href="#hero">الرئيسية</a>
+        <a href="#about">عن الشركة</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#why">لماذا نحن؟</a>
+        <a href="#contact">تواصل معنا</a>
+        <div class="mobile-actions">
+          <button class="btn btn-ghost" onclick="scrollToSection('contact')">📞 اتصل الآن</button>
+          <button class="btn btn-primary" onclick="scrollToSection('services')">⚡ طلب خدمة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- البطل -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span>حلول اتصالات متكاملة – بطاقات – إنترنت – شبكات – كاميرات مراقبة</span>
+          </div>
+          <h1 class="hero-title">
+            كل ما تحتاجه في عالم
+            <span class="highlight">الاتصالات وتقنية المعلومات</span>
+            من مكان واحد.
+          </h1>
+          <p class="hero-subtitle">
+            شركة النظم الليبية للاتصالات وتقنية المعلومات متخصصة في بيع كروت الاتصالات بجميع أنواعها
+            (الدولية والمحلية)، وتركيب شبكات الإنترنت، وتركيب كاميرات المراقبة، وتوفير اشتراكات الإنترنت
+            بما يناسب الأفراد والشركات داخل مدينة مصراتة.
+          </p>
+
+          <div class="hero-tags">
+            <span class="tag">بيع كروت دولية ومحلية</span>
+            <span class="tag">تركيب شبكات إنترنت</span>
+            <span class="tag">كاميرات مراقبة</span>
+            <span class="tag">اشتراكات إنترنت</span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('contact')">
+              <span class="icon">📞</span>
+              تواصل معنا الآن
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('services')">
+              تعرّف على خدماتنا
+            </button>
+          </div>
+
+          <div class="hero-note">
+            جاهزون لخدمتكم في <span>مصراتة – شارع طرابلس</span> مع إمكانية تقديم حلول خاصة للشركات والجهات.
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-content">
+            <div class="hero-card-header">
+              <div class="hero-card-title">نظرة سريعة على خدمات الشركة</div>
+              <div class="hero-card-chip">شركة النظم الليبية</div>
+            </div>
+            <div class="hero-card-grid">
+              <div class="hero-card-item">
+                <span class="label">بيع كروت</span>
+                <span class="value">كل الشبكات – دولي ومحلي</span>
+              </div>
+              <div class="hero-card-item">
+                <span class="label">شبكات الإنترنت</span>
+                <span class="value">تصميم – تركيب – صيانة</span>
+              </div>
+              <div class="hero-card-item">
+                <span class="label">كاميرات المراقبة</span>
+                <span class="value">حلول أمنية متكاملة</span>
+              </div>
+              <div class="hero-card-item">
+                <span class="label">اشتراكات الإنترنت</span>
+                <span class="value">اختيارات تناسب احتياجك</span>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <div>📍 <strong>مصراتة – شارع طرابلس</strong></div>
+              <div>📞 0913809000 – 0913384341</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- عن الشركة -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">من نحن</div>
+          <h2 class="section-title">شركة النظم الليبية للاتصالات وتقنية المعلومات</h2>
+          <p class="section-subtitle">
+            نسعى لتقديم حلول اتصالات متكاملة تلبي احتياجات الأفراد والمؤسسات، مع تركيز على الموثوقية والجودة
+            في كل ما نقدمه من خدمات.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              شركة النظم الليبية متخصصة في مجال الاتصالات وتقنية المعلومات، ونقدم مجموعة من الخدمات تشمل
+              بيع كروت الاتصالات الدولية والمحلية، تركيب شبكات الإنترنت السلكية واللاسلكية، تركيب كاميرات
+              المراقبة، بالإضافة إلى توفير اشتراكات الإنترنت بمختلف السرعات والباقات.
+            </p>
+            <p>
+              نعمل من خلال فريق فني يمتلك الخبرة والمعرفة اللازمة لتنفيذ المشاريع بجودة عالية، مع الحرص على
+              تقديم خدمة ما بعد البيع والدعم الفني اللازم لضمان استمرارية الخدمة بكفاءة.
+            </p>
+
+            <div class="about-highlights">
+              <div class="about-pill">علاقات مباشرة مع مزودي الخدمة</div>
+              <div class="about-pill">حلول مخصّصة للشركات والمؤسسات</div>
+              <div class="about-pill">تركيب احترافي لكاميرات المراقبة</div>
+              <div class="about-pill">شبكات داخلية مستقرة ومؤمّنة</div>
+              <div class="about-pill">استشارات في اختيار باقات الإنترنت</div>
+              <div class="about-pill">دعم فني في مدينة مصراتة</div>
+            </div>
+          </div>
+
+          <aside class="about-card">
+            <div class="about-card-item">
+              <div class="about-card-label">
+                <span class="about-card-dot"></span>
+                <span>المجال الرئيسي</span>
+              </div>
+              <div class="about-card-value">الاتصالات وتقنية المعلومات</div>
+            </div>
+            <div class="about-card-item">
+              <div class="about-card-label">
+                <span class="about-card-dot"></span>
+                <span>موقع العمل</span>
+              </div>
+              <div class="about-card-value">مصراتة – شارع طرابلس</div>
+            </div>
+            <div class="about-card-item">
+              <div class="about-card-label">
+                <span class="about-card-dot"></span>
+                <span>أرقام التواصل</span>
+              </div>
+              <div class="about-card-value">0913809000 – 0913384341</div>
+            </div>
+            <div class="about-card-item">
+              <div class="about-card-label">
+                <span class="about-card-dot"></span>
+                <span>الفئة المستهدفة</span>
+              </div>
+              <div class="about-card-value">أفراد – شركات – محلات تجارية</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- خدماتنا -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">خدماتنا</div>
+          <h2 class="section-title">ماذا نقدم في شركة النظم الليبية؟</h2>
+          <p class="section-subtitle">
+            مجموعة متكاملة من الخدمات في مجال الاتصالات وتقنية المعلومات، مصمّمة لتناسب احتياجات الأفراد
+            والشركات في مدينة مصراتة وما حولها.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🎫</div>
+            <h3 class="service-title">بيع كروت بجميع أنواعها</h3>
+            <p class="service-desc">
+              نوفر كروت شحن لجميع الشبكات المحلية والدولية، وبفئات مختلفة تناسب الاستخدام اليومي أو الشركات.
+            </p>
+            <div class="service-tagline">كروت محلية – دولية – إنترنت – اتصالات.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3 class="service-title">تركيب شبكات الإنترنت</h3>
+            <p class="service-desc">
+              تصميم وتركيب شبكات إنترنت داخلية (LAN/Wi-Fi) للمنازل، الشركات، المحلات التجارية مع ضبط الحماية
+              وتوزيع السرعة.
+            </p>
+            <div class="service-tagline">شبكات مستقرة وآمنة بأفضل الحلول.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🎥</div>
+            <h3 class="service-title">تركيب كاميرات المراقبة</h3>
+            <p class="service-desc">
+              حلول كاملة لكاميرات المراقبة الداخلية والخارجية مع إمكانية المتابعة عبر الهاتف وتخزين آمن للتسجيلات.
+            </p>
+            <div class="service-tagline">أنظمة مراقبة لحماية الأعمال والممتلكات.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📶</div>
+            <h3 class="service-title">توفير اشتراكات إنترنت</h3>
+            <p class="service-desc">
+              مساعدتك في اختيار اشتراك الإنترنت الأنسب من حيث السرعة، السعة، والتكلفة، مع متابعة وشرح العروض
+              المتاحة من مزودي الخدمة.
+            </p>
+            <div class="service-tagline">باقات مرنة تناسب استخدامك.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🛠️</div>
+            <h3 class="service-title">دعم فني واستشارات تقنية</h3>
+            <p class="service-desc">
+              تقديم الدعم الفني في الأعطال المتعلقة بالشبكات أو الكاميرات أو الاتصال، بالإضافة إلى استشارات في
+              تجهيز البنية التحتية التقنية.
+            </p>
+            <div class="service-tagline">فريق جاهز لمساعدتك متى احتجت.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📊</div>
+            <h3 class="service-title">حلول مخصّصة للشركات</h3>
+            <p class="service-desc">
+              تجهيز مقرات الشركات والمحلات التجارية بشبكات متكاملة، نقاط واي فاي، وكاميرات مراقبة، وربط الفروع
+              وفق احتياج العمل.
+            </p>
+            <div class="service-tagline">حلول احترافية لمشاريعك.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- لماذا نحن -->
+    <section id="why">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">لماذا تختارنا؟</div>
+          <h2 class="section-title">مميزات شركة النظم الليبية</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-item-title">خبرة في المجال</div>
+              <div class="why-item-text">
+                خبرة عملية في تركيب الشبكات وأنظمة المراقبة وتوفير حلول الاتصالات المناسبة لمختلف الاحتياجات.
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-title">حل متكامل من جهة واحدة</div>
+              <div class="why-item-text">
+                من الكروت والاشتراكات وصولاً إلى الشبكات والكاميرات، كل ما تحتاجه تجده في مكان واحد.
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-title">دعم داخل مدينة مصراتة</div>
+              <div class="why-item-text">
+                وجودنا في شارع طرابلس يسهل الوصول إلينا، مع إمكانية تنسيق الزيارات الميدانية للمواقع.
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-title">أسعار تنافسية</div>
+              <div class="why-item-text">
+                نسعى لتقديم أسعار مناسبة مقابل جودة عالية في التنفيذ والمنتجات المستخدمة.
+              </div>
+            </div>
+          </div>
+
+          <div class="why-highlight">
+            <p>
+              <strong>نحن لا نبيع خدمة فقط، بل نوفّر تجربة متكاملة في عالم الاتصالات.</strong><br />
+              هدفنا أن تحصل على اتصال مستقر، شبكة آمنة، وكاميرات مراقبة تعمل بثبات، مع خدمة ما بعد البيع
+              تضمن استمرار العمل بدون انقطاع.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تواصل معنا -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">تواصل معنا</div>
+          <h2 class="section-title">نستقبل استفساراتكم وطلباتكم</h2>
+          <p class="section-subtitle">
+            يمكنك التواصل معنا هاتفيًا أو إرسال رسالة عبر النموذج، وسيتم الرد عليك بأسرع وقت ممكن وتقديم
+            الخيارات الأنسب لك.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-card">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div>
+                <div class="contact-label">العنوان</div>
+                <div class="contact-value">مصراتة – شارع طرابلس</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📞</div>
+              <div>
+                <div class="contact-label">أرقام الهاتف</div>
+                <div class="contact-phones contact-value">
+                  <span>0913809000</span>
+                  <span>0913384341</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">🕒</div>
+              <div>
+                <div class="contact-label">مواعيد العمل</div>
+                <div class="contact-value">طوال أيام الأسبوع وفق الترتيب المسبق داخل مدينة مصراتة.</div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="tel:0913809000">اتصال مباشر: 0913809000</a>
+              <a class="btn btn-ghost" href="tel:0913384341">اتصال: 0913384341</a>
+            </div>
+          </aside>
+
+          <div class="contact-form-card">
+            <div class="contact-form-title">أرسل طلب خدمة أو استفسار</div>
+            <div class="contact-form-subtitle">
+              اذكر نوع الخدمة المطلوبة (كروت – إنترنت – شبكات – كاميرات) وسنتواصل معك لتأكيد التفاصيل.
+            </div>
+            <form onsubmit="handleFormSubmit(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">الاسم بالكامل</label>
+                  <input type="text" id="name" name="name" placeholder="أدخل اسمك" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">رقم الهاتف</label>
+                  <input type="tel" id="phone" name="phone" placeholder="مثال: 091xxxxxxx" required />
+                </div>
+                <div class="form-group full">
+                  <label for="service">نوع الخدمة المطلوبة</label>
+                  <input type="text" id="service" name="service" placeholder="بيع كروت، اشتراك إنترنت، تركيب شبكات..." />
+                </div>
+                <div class="form-group full">
+                  <label for="message">التفاصيل أو الاستفسار</label>
+                  <textarea id="message" name="message" placeholder="اكتب تفاصيل مختصرة عن طلبك أو سؤالك"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                إرسال الطلب
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        ©
+        <span id="year"></span>
+        شركة النظم الليبية للاتصالات وتقنية المعلومات – جميع الحقوق محفوظة.
+      </div>
+      <div class="footer-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // سنة الفوتر
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // سكرول سلس للأزرار
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // قائمة الموبايل
+    const navToggle = document.getElementById("navToggle");
+    const navMenuMobile = document.getElementById("navMenuMobile");
+
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("active");
+      navMenuMobile.classList.toggle("show");
+    });
+
+    // إغلاق القائمة عند الضغط على رابط
+    navMenuMobile.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navToggle.classList.remove("active");
+        navMenuMobile.classList.remove("show");
+      });
+    });
+
+    // نموذج التواصل – تنبيه بسيط بدلاً من إرسال فعلي
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert("تم استلام طلبك بنجاح. سيتم التواصل معك من قبل شركة النظم الليبية في أقرب وقت ممكن.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
